@@ -3114,7 +3114,9 @@
       if (!result.response.ok || !result.payload.ok) throw new Error(result.payload.error || '保存失败')
       resetTargetEdit()
       setTargetMsg(isEdit ? '已更新，正在重新采集…' : '已添加，正在建立 SSH 连接…', 'ok')
-      load(true)
+      Promise.resolve(load(true)).finally(function () {
+        closeTargetModal()
+      })
     }).catch(function (error) {
       setTargetMsg((error && error.message) || String(error), 'error')
     }).finally(function () {
